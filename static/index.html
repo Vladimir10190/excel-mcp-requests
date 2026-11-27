@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ремонтная мастерская</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <div>
+        <p class="eyebrow">СЕРВИСНЫЕ ЗАЯВКИ</p>
+        <h1>Ремонтная мастерская</h1>
+      </div>
+      <div id="connection" class="connection" role="status">Подключение к Excel MCP…</div>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="workspace">
+      <section class="panel chat-panel" aria-labelledby="chat-title">
+        <header class="panel-head">
+          <div><h2 id="chat-title">AI-помощник</h2><p>Команды можно писать своими словами.</p></div>
+        </header>
+        <div id="messages" class="messages" role="log" aria-label="Сообщения чата">
+          <article class="message assistant"><span class="speaker">Помощник</span>
+            <p>Могу добавить заявку, изменить статус после подтверждения или показать список заявок.</p>
+          </article>
+        </div>
+        <div class="composer">
+          <div class="examples" aria-label="Примеры команд">
+            <button type="button" data-example="Добавь заявку от Анны Смирновой: ноутбук сильно тормозит">Добавить заявку</button>
+            <button type="button" data-example="Измени статус заявки Анны Смирновой на «В работе»">Изменить статус</button>
+            <button type="button" data-example="Покажи все заявки со статусом «В работе»">Показать в работе</button>
+          </div>
+          <form id="chat-form">
+            <label class="sr-only" for="message">Команда помощнику</label>
+            <textarea id="message" rows="2" maxlength="1500" required placeholder="Напишите команду…"></textarea>
+            <button class="primary" id="send" type="submit">Отправить</button>
+          </form>
+          <p class="hint">Enter — отправить. Shift + Enter — новая строка.</p>
+        </div>
+      </section>
+      <section class="panel tickets-panel" aria-labelledby="table-title">
+        <header class="panel-head">
+          <div><h2 id="table-title">Заявки из Excel</h2><p><code>requests.xlsx</code> · лист «Заявки»</p></div>
+          <button id="refresh" type="button" class="secondary">Обновить</button>
+        </header>
+        <div id="tickets" class="tickets" aria-live="polite"><p class="placeholder">Читаем книгу…</p></div>
+        <footer class="panel-foot"><span id="ticket-count"></span><span id="last-sync"></span></footer>
+      </section>
+    </div>
+    <section class="panel journal" aria-labelledby="journal-title">
+      <header class="panel-head">
+        <div><h2 id="journal-title">Журнал MCP</h2><p>Команда, решение агента, вызовы Excel и ответ.</p></div>
+      </header>
+      <div id="journal-items" class="journal-items"><p class="placeholder">Вызовы появятся здесь.</p></div>
+    </section>
+  </main>
+</body>
+</html>
